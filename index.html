@@ -402,7 +402,7 @@ footer {padding:22px 0 34px; color:var(--muted); font-size:.9rem}
   controls.addEventListener("input", applyFilters);
   controls.addEventListener("change", applyFilters);
   controls.addEventListener("submit", event => event.preventDefault());
-  controls.addEventListener("reset", () => queueMicrotask(applyFilters));
+  controls.addEventListener("reset", () => setTimeout(applyFilters, 0));
   applyFilters();
 })();
 </script>
